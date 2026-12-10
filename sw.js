@@ -17,4 +17,8 @@ self.addEventListener('activate', event => {
   })());
 });
 
-// Nessuna gestione delle richieste: passa tutto direttamente dalla rete.
+// Passa tutto direttamente dalla rete, senza salvare niente.
+// (Serve averlo: alcune versioni di Chrome mostrano "Installa app" solo se c'è.)
+self.addEventListener('fetch', event => {
+  event.respondWith(fetch(event.request));
+});
