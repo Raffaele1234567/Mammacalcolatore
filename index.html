@@ -11,11 +11,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <style>
     html, body { margin: 0; height: 100%; background: #f0f2f5; overflow: hidden; }
-    #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: white; }
+    /* contenitore che scorre: serve soprattutto su iPhone, dove l'iframe da solo scorre male */
+    #box { position: fixed; inset: 0; overflow: auto; -webkit-overflow-scrolling: touch; }
+    #app { display: block; width: 100%; height: 100%; border: 0; background: white; }
     #attesa {
       position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: #333; background: #f0f2f5; gap: 14px; text-align: center; padding: 20px;
+      color: #333; background: #f0f2f5; gap: 14px; text-align: center; padding: 20px; z-index: 2;
     }
     .rotella { width: 38px; height: 38px; border: 4px solid #cfe2ff; border-top-color: #007bff; border-radius: 50%; animation: gira .8s linear infinite; }
     @keyframes gira { to { transform: rotate(360deg); } }
@@ -33,11 +35,11 @@
       <a id="apriDiretto" href="#">Apri l'app</a>
     </div>
   </div>
-  <iframe id="app" class="nascosto" allow="clipboard-write"></iframe>
+  <div id="box"><iframe id="app" class="nascosto" allow="clipboard-write"></iframe></div>
 
 <script>
   // ⬇⬇⬇ INCOLLA QUI L'URL DEL DEPLOYMENT (quello che finisce con /exec) ⬇⬇⬇
-  const URL_APP = 'https://script.google.com/macros/s/AKfycbwIe4BwCFbNDq5JpX-dleqV72ASU50O8bkVwObZkM_IUaXa6KqRhGHr3-tbbtOAhtW6/exec';
+  const URL_APP = 'https://script.google.com/macros/s/INCOLLA_QUI_ID/exec';
 
   const app = document.getElementById('app');
   document.getElementById('apriDiretto').href = URL_APP;
